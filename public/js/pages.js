@@ -3,6 +3,30 @@
 window.CMV_PAGES = (function () {
   const esc = (s) => window.CMV.esc(s);
 
+  const EN_IMAGE_MAP = {
+    "/images/91e0e8e3______.jpg": "/images/cover_0je3nh4h51_en.jpg",
+    "/images/26d1372d_____.jpg": "/images/cover_zavodchik_en.jpg",
+    "/images/2f2bcbd0_allergy.jpg": "/images/cover_allergy_en.jpg",
+    "/images/d07761b4_allergy.jpg": "/images/cover_allergy_en.jpg",
+    "/images/448dea43___.png": "/images/cover_questions_en.jpg",
+    "/images/cb962b7f_1.jpg": "/images/cover_dailycare_en.jpg",
+  };
+
+  function localizeImg(src, lang) {
+    if (!src) return src;
+    if (lang === "en" && EN_IMAGE_MAP[src]) return EN_IMAGE_MAP[src];
+    return src;
+  }
+
+  function localizeHtml(html, lang) {
+    if (!html || lang !== "en") return html;
+    let out = html;
+    for (const [ukSrc, enSrc] of Object.entries(EN_IMAGE_MAP)) {
+      if (out.includes(ukSrc)) out = out.split(ukSrc).join(enSrc);
+    }
+    return out;
+  }
+
   function postUrl(p) {
     if (p.orig_path) return p.orig_path;
     if (p.category === "news") return `/news/tpost/${p.slug}`;
@@ -19,12 +43,13 @@ window.CMV_PAGES = (function () {
   }
 
   function postBody(p, lang) {
-    return lang === "en" ? p.body_html_en || p.body_html_uk : p.body_html_uk || p.body_html_en;
+    const raw = lang === "en" ? p.body_html_en || p.body_html_uk : p.body_html_uk || p.body_html_en;
+    return localizeHtml(raw, lang);
   }
 
   function renderPostCard(p, lang, btnClass = "btn-navy") {
     const tr = window.CMV.t();
-    const img = p.cover_image || (p.images && p.images[0]) || "/images/6e967f6f_0N7A7109-Edit.jpg";
+    const img = localizeImg(p.cover_image || (p.images && p.images[0]) || "/images/6e967f6f_0N7A7109-Edit.jpg", lang);
     const url = postUrl(p);
     const title = postTitle(p, lang);
     const excerpt = postExcerpt(p, lang);
@@ -169,7 +194,7 @@ window.CMV_PAGES = (function () {
           <div class="section-badge-wrap"><div class="section-badge">2</div></div>
           <div class="split-block reverse">
             <div class="split-media">
-              <img src="/images/2f2bcbd0_allergy.jpg" alt="${esc(h.s2Title)}" loading="lazy">
+              <img src="${esc(localizeImg("/images/2f2bcbd0_allergy.jpg", lang))}" alt="${esc(h.s2Title)}" loading="lazy">
             </div>
             <div class="split-body">
               <h2>${esc(h.s2Title)}</h2>
@@ -723,7 +748,8 @@ window.CMV_PAGES = (function () {
     const bodyHtml = postBody(post, lang);
     const catLabel = post.category === "news" ? tr.common.newsCat : post.category === "photo" || post.category === "litter" ? tr.common.photoCat : tr.common.blogCat;
     const backHref = post.category === "news" ? "/news" : post.category === "photo" || post.category === "litter" ? "/photo" : "/blog";
-    const gallery = (post.images || []).filter(Boolean);
+    const coverSrc = localizeImg(post.cover_image, lang);
+    const gallery = (post.images || []).filter(Boolean).map((s) => localizeImg(s, lang));
     const related = posts.filter((p) => p.category === post.category && p.slug !== post.slug).slice(0, 3);
 
     document.title = `${title} — Caritas Mea Vita`;
@@ -740,7 +766,7 @@ window.CMV_PAGES = (function () {
               ${post.date ? `<span>📅 ${esc(post.date)}</span>` : ""}
             </div>
             <h1 class="article-title">${esc(title)}</h1>
-            ${post.cover_image ? `<img src="${esc(post.cover_image)}" alt="${esc(title)}" class="article-cover" data-post-img-idx="0">` : ""}
+            ${coverSrc ? `<img src="${esc(coverSrc)}" alt="${esc(title)}" class="article-cover" data-post-img-idx="0">` : ""}
             <div class="article-body">${bodyHtml}</div>
 
             ${gallery.length > 1 ? `
@@ -773,7 +799,7 @@ window.CMV_PAGES = (function () {
 
     root.querySelectorAll("[data-post-img-idx]").forEach((el) => {
       el.addEventListener("click", () => {
-        window.CMV.openLightbox(gallery.length ? gallery : [post.cover_image], Number(el.getAttribute("data-post-img-idx")));
+        window.CMV.openLightbox(gallery.length ? gallery : [coverSrc], Number(el.getAttribute("data-post-img-idx")));
       });
     });
     root.querySelectorAll(".article-body img").forEach((img) => {
