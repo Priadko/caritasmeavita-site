@@ -212,9 +212,9 @@ export async function seedDatabase(db, seedData) {
     );
   }
 
-  // Batch in chunks of 40 to stay comfortably inside D1 batch limits
-  for (let i = 0; i < stmts.length; i += 40) {
-    await db.batch(stmts.slice(i, i + 40));
+  // Batch in chunks of 15 to stay well within D1 payload limits
+  for (let i = 0; i < stmts.length; i += 15) {
+    await db.batch(stmts.slice(i, i + 15));
   }
   return { seeded_statements: stmts.length };
 }

@@ -16,7 +16,11 @@ export async function onRequestGet(context) {
       // Fallback if D1 binding is not yet attached
       const assetResp = await env.ASSETS.fetch(new URL("/data/seed.json", request.url));
       return new Response(assetResp.body, {
-        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" },
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=60",
+          "X-Data-Source": "seed-fallback",
+        },
       });
     }
 
@@ -71,6 +75,7 @@ export async function onRequestGet(context) {
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "public, max-age=30, stale-while-revalidate=120",
+        "X-Data-Source": "d1",
       },
     });
   } catch (err) {
