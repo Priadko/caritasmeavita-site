@@ -445,7 +445,10 @@ window.CMV_PAGES = (function () {
 
     const contractBtn = document.getElementById("open-contract-btn");
     if (contractBtn) {
-      contractBtn.addEventListener("click", () => window.CMV.openLightbox(CONTRACT_PAGES, 0));
+      contractBtn.addEventListener("click", () => {
+        if (window.CMV_CONTRACT) window.CMV_CONTRACT.open(lang);
+        else window.CMV.openLightbox(CONTRACT_PAGES, 0);
+      });
     }
     bindSingleZoom(root);
   }
@@ -954,7 +957,7 @@ window.CMV_PAGES = (function () {
             <p>${esc(b.docsText)}</p>
             <div class="gallery-grid" style="margin-top:20px;">
               ${DOC_SAMPLES.map((src, i) => `
-                <div class="gallery-thumb" data-doc-idx="${i}">
+                <div class="gallery-thumb doc-thumb" data-doc-idx="${i}">
                   <img src="${esc(src)}" alt="Official sample ${i + 1}" loading="lazy">
                 </div>
               `).join("")}
@@ -971,7 +974,7 @@ window.CMV_PAGES = (function () {
           <p class="section-subheading">${esc(b.s5Text)}</p>
           <div class="gallery-grid">
             ${FAQ_BOOKLET_PAGES.map((src, i) => `
-              <div class="gallery-thumb" data-faq-idx="${i}">
+              <div class="gallery-thumb doc-thumb" data-faq-idx="${i}">
                 <img src="${esc(src)}" alt="FAQ Page ${i + 1}" loading="lazy">
               </div>
             `).join("")}
