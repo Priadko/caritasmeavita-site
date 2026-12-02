@@ -248,7 +248,7 @@ window.CMV_I18N = {
       docsTitle: "Щеняча метрика та зразки родоводів КСУ / FCI",
       docsText: "Метрика цуценяти — це його «свідоцтво про народження», яке підтверджує походження від чистокровних батьків із допуском у розведення та обмінюється власником на родовід у будь-якому відділенні КСУ.",
       s5Title: "Поради від заводчика — FAQ: Як виростити щасливого собаку?",
-      s5Text: "Чудовими власниками не народжуються — ними стають завдяки бажанню відкривати для себе нове та любові до своїх чотирилапих. Цю пам'ятку ми обов'язково вручаємо кожному власнику нашого випускника разом із документами. Нижче ви можете переглянути її повну електронну версію (16 сторінок)."
+      s5Text: "Чудовими власниками не народжуються — ними стають завдяки бажанню відкривати для себе нове та любові до своїх чотирилапих. Цю пам'ятку ми обов'язково вручаємо кожному власнику нашого випускника разом із документами. Читайте повну електронну версію (5 розділів, 48 відповідей) нижче або перегляньте оригінальні 16 сторінок брошури."
     },
     contacts: {
       heroTitle: "КОНТАКТИ",
@@ -735,7 +735,7 @@ window.CMV_I18N = {
       docsTitle: "Puppy Card & Official UKU / FCI Pedigree Samples",
       docsText: "A puppy card (metric) is your puppy's «birth certificate» confirming registered purebred parentage. It goes home with your puppy and is later exchanged for an official UKU/FCI pedigree.",
       s5Title: "Breeder's Guide — FAQ: How to Raise a Happy Dog?",
-      s5Text: "We gift this printed handbook to every family adopting a Caritas Mea Vita puppy alongside their official documents. Browse the full 16-page electronic edition below (click any page to zoom)."
+      s5Text: "We gift this printed handbook to every family adopting a Caritas Mea Vita puppy alongside their official documents. Read the complete translated guide (5 chapters, 48 Q&As) below or switch to browse the 16 original pages."
     },
     contacts: {
       heroTitle: "CONTACTS",

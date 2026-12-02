@@ -966,24 +966,82 @@ window.CMV_PAGES = (function () {
         </div>
       </section>
 
-      <!-- 5. FAQ Booklet (16 pages) -->
+      <!-- 5. Breeder's FAQ Guide (Interactive UA + EN + Original 16 Scans) -->
       <section class="section bg-steel" id="faq">
         <div class="container">
           <div class="section-badge-wrap"><div class="section-badge">5</div></div>
           <h2 class="section-heading">${esc(b.s5Title)}</h2>
           <p class="section-subheading">${esc(b.s5Text)}</p>
-          <div class="gallery-grid">
-            ${FAQ_BOOKLET_PAGES.map((src, i) => `
-              <div class="gallery-thumb doc-thumb" data-faq-idx="${i}">
-                <img src="${esc(src)}" alt="FAQ Page ${i + 1}" loading="lazy">
-              </div>
-            `).join("")}
+          <div class="faq-guide-bar">
+            <button type="button" class="filter-tab active" data-faq-mode="text">${lang === "en" ? "📖 Read Full Guide (EN)" : "📖 Читати пам'ятку (UA)"}</button>
+            <button type="button" class="filter-tab" data-faq-mode="scans">${lang === "en" ? "🖼️ Original Scans (16 pages, UA)" : "🖼️ Оригінальні скани (16 стор.)"}</button>
+          </div>
+          <div id="faq-text-view"></div>
+          <div id="faq-scans-view" style="display:none;">
+            <div class="gallery-grid">
+              ${FAQ_BOOKLET_PAGES.map((src, i) => `
+                <div class="gallery-thumb doc-thumb" data-faq-idx="${i}">
+                  <img src="${esc(src)}" alt="FAQ Page ${i + 1}" loading="lazy">
+                </div>
+              `).join("")}
+            </div>
           </div>
         </div>
       </section>
 
       ${window.CMV.renderPageSwitcher("/rouze", "Dreamkiss Keep Love", "/", tr.nav.puppies)}
     `;
+
+    // Render interactive FAQ guide chapters
+    const faqTextEl = document.getElementById("faq-text-view");
+    const faqScansEl = document.getElementById("faq-scans-view");
+    if (faqTextEl && window.CMV_FAQ_GUIDE) {
+      const g = window.CMV_FAQ_GUIDE;
+      const introArr = lang === "en" ? g.intro.en : g.intro.uk;
+      let activeChapter = 1;
+
+      function drawGuide() {
+        const ch = g.chapters.find((c) => c.num === activeChapter) || g.chapters[0];
+        faqTextEl.innerHTML = `
+          <div class="faq-book-card">
+            <div class="faq-intro-box">
+              ${introArr.map((p) => `<p>${esc(p)}</p>`).join("")}
+            </div>
+            <div class="faq-chapter-tabs">
+              ${g.chapters.map((c) => `
+                <button type="button" class="faq-ch-btn ${c.num === activeChapter ? "active" : ""}" data-ch="${c.num}">
+                  ${esc(lang === "en" ? c.title_en : c.title_uk)}
+                </button>
+              `).join("")}
+            </div>
+            <div class="faq-qa-list">
+              ${ch.items.map((it) => `
+                <details class="faq-item" open>
+                  <summary>${esc(lang === "en" ? it.q_en : it.q_uk)}</summary>
+                  <div class="faq-answer">${esc(lang === "en" ? it.a_en : it.a_uk).replace(/\n/g, "<br>")}</div>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        faqTextEl.querySelectorAll("[data-ch]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeChapter = Number(btn.getAttribute("data-ch"));
+            drawGuide();
+          });
+        });
+      }
+      drawGuide();
+    }
+
+    root.querySelectorAll("[data-faq-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-faq-mode");
+        root.querySelectorAll("[data-faq-mode]").forEach((x) => x.classList.toggle("active", x === btn));
+        if (faqTextEl) faqTextEl.style.display = mode === "text" ? "block" : "none";
+        if (faqScansEl) faqScansEl.style.display = mode === "scans" ? "block" : "none";
+      });
+    });
 
     document.getElementById("open-fci-std-btn").addEventListener("click", () => window.CMV.openLightbox(FCI_STANDARD_PAGES, 0));
     document.getElementById("fci-std-thumb").addEventListener("click", () => window.CMV.openLightbox(FCI_STANDARD_PAGES, 0));
