@@ -1,0 +1,7 @@
+local_dev.sqlite3
+.wrangler/
+.dev.vars
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
